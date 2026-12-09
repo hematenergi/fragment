@@ -3,7 +3,7 @@ id: state
 title: STATE — where the work stands
 status: active
 owner: hematenergi
-last-verified: 2026-11-03
+last-verified: 2026-12-09
 ---
 
 # STATE
@@ -21,6 +21,11 @@ Fragment 21 is complete. The benchmark is still unscored; internal strategy and
 benchmark working documents remain local and excluded from the public repo.
 
 ## Active fragment
+
+2026-12-09 · Claude · unreleased fix: the shipped `secrets` job needed a licence
+key in organisation repositories, so it never scanned there. It now runs a pinned
+gitleaks program ([lesson](lessons/the-secret-scanner-never-ran.md)). Next: PR
+review and CI, then decide on a patch release.
 
 **No fragment is active. Fragment 21 is complete:** PR #24 merged as e74f107,
 v0.7.0 is published and Pages run 41603377364 succeeded. All five pre-merge CI
@@ -140,4 +145,3 @@ One line per session, newest first. Format:
 - 2026-10-10 · GPT-6 / Codex · 14 · restored the skills.sh repository link and current install/source guidance across README, INSTALL.md, and homepage; reviewed the live all-time top ten and official telemetry rules; local validation passed · next: publish the link restoration and verify the live homepage.
 - 2026-10-10 · GPT-6 / Codex · 13 · merged PR #10 (`b8e6f38`), Pages deploy `38063624357` succeeded, live homepage HTTP 200 contains the raw GitHub skill link and no stale skills.sh link, and the source file returns HTTP 200; local suite (150 tests) and docs guard passed · next: resume parked benchmark plan 07 when Free Tier quota is available.
 - 2026-10-10 · GPT-6 / Codex · 13 · replaced README, INSTALL.md, and homepage links with the GitHub skill source; corrected the prior HTTP-only verification; local suite passed 150 tests and docs-check passed · next: publish and verify the deployed links.
-- 2026-10-10 · GPT-6 / Codex · 13 · found the skills.sh detail URL returned HTTP 200 with an application-level 404 and that search/catalog pages still show stale data; correcting public links to point to the canonical GitHub skill source · next: verify local docs and site, then publish the link correction.

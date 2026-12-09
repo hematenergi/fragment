@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+### Fixed
+
+- The shipped `secrets` job failed on every push in repositories owned by an
+  organisation: `gitleaks-action` requires a licence key there, so nothing was
+  scanned. The job now runs a pinned, checksum-verified gitleaks program, which
+  needs no key and no `pull-requests` permission. Existing adopters must copy the
+  new `secrets` job into their workflow.
+
 ## 0.7.0 — 2026-11-03
 
 ### Added

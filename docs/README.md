@@ -77,6 +77,7 @@ The one exception is `docs/_attic/`, which the guard ignores entirely.
 | [`lessons/a-rule-enforced-only-in-ci.md`](lessons/a-rule-enforced-only-in-ci.md) | Anything CI can fail on, the local suite runs too |
 | [`lessons/measuring-touch-instead-of-review.md`](lessons/measuring-touch-instead-of-review.md) | Name the question a proxy actually answers |
 | [`lessons/the-secret-scanner-flagged-the-tests.md`](lessons/the-secret-scanner-flagged-the-tests.md) | A repo that tests a detector needs an allowlist for its fixtures |
+| [`lessons/the-secret-scanner-never-ran.md`](lessons/the-secret-scanner-never-ran.md) | A red CI job nobody reads is not a check |
 | [`lessons/history-is-not-session-evidence.md`](lessons/history-is-not-session-evidence.md) | A documentation clue is not a verified error or unfinished handoff |
 | [`lessons/git-location-environment-overrides.md`](lessons/git-location-environment-overrides.md) | Reject inherited Git location overrides before changing private context |
 | [`lessons/a-section-heading-is-not-a-history-boundary.md`](lessons/a-section-heading-is-not-a-history-boundary.md) | Search history across sections and corroborate terminal rows |
