@@ -116,7 +116,7 @@ bash scripts/recall.sh "keywords"   # find related decisions and lessons
 bash scripts/load-context.sh --budget 12000 "keywords"
 bash tests/run.sh                # the suite, including shellcheck
 bash scripts/docs-check.sh       # the guard, pointed at this repo
-gitleaks detect --no-banner      # what CI runs; .gitleaks.toml explains the one allowlist
+gitleaks git --no-banner         # what CI runs; .gitleaks.toml explains the one allowlist
 ```
 
 After a successful local close check, `docs-check.sh` automatically keeps STATE

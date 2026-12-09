@@ -53,6 +53,11 @@ jobs:
   # This is the real scanner. Keep both: the tripwire fails fast on a laptop,
   # this one knows about the other four hundred formats.
   #
+  # It runs the gitleaks program itself, not gitleaks-action: the action refuses
+  # to run for organisation accounts without a licence key, so the job fails on
+  # every push without scanning anything. The program is MIT licensed and needs
+  # no key. The version and checksum are pinned; update both together.
+  #
   # If your repository tests a secret detector, this job will flag your fixtures
   # the first time it runs -- they are credential-shaped on purpose. That is not
   # a false positive so much as a scanner being right about the shape and wrong
@@ -61,17 +66,18 @@ jobs:
   # not. Fragment's own repository does exactly this for `tests/run.sh`.
   secrets:
     runs-on: ubuntu-latest
-    # On pull_request events gitleaks-action lists the PR's commits through the
-    # API. With only the workflow-level `contents: read` that call is refused
-    # (403 "Resource not accessible by integration") and the job fails on every
-    # PR while passing on push — which reads like a leak when it is not.
-    permissions:
-      contents: read
-      pull-requests: read
     steps:
       - uses: actions/checkout@v6
         with:
           fetch-depth: 0
-      - uses: gitleaks/gitleaks-action@v2
+
+      - name: gitleaks
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERSION: 8.30.1
+          SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+        run: |
+          file="gitleaks_${VERSION}_linux_x64.tar.gz"
+          curl -sSfLo "$RUNNER_TEMP/$file" "https://github.com/gitleaks/gitleaks/releases/download/v${VERSION}/${file}"
+          echo "${SHA256}  $RUNNER_TEMP/$file" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/$file" -C "$RUNNER_TEMP" gitleaks
+          "$RUNNER_TEMP/gitleaks" git --no-banner --redact --verbose .
