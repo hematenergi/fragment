@@ -14,12 +14,11 @@ last-verified: 2026-12-10
 
 ## Phase
 
-**v0.7.0 is the latest published release** (`e74f107644ae7327bf60b338e50725a3b8bd8ca0`).
-It adds opt-in local installation, independent context history and host-change
-handoff checks while preserving the shared install and canonical guard.
-Fragment 21 is complete. The benchmark is still unscored; internal strategy and
-benchmark working documents remain local and excluded from the public repo.
-The v0.7.1 patch is prepared from [PR #25](https://github.com/hematenergi/fragment/pull/25).
+**[v0.7.1](https://github.com/hematenergi/fragment/releases/tag/v0.7.1) is the latest published release** (`cae8b95`).
+It restores organisation CI secret scanning with the pinned Gitleaks CLI
+([PR #25](https://github.com/hematenergi/fragment/pull/25)). Existing shared
+installs can copy the updated `secrets` job from the template. The benchmark is
+still unscored, and strategy and benchmark working documents stay local.
 
 ## Active fragment
 
@@ -119,7 +118,7 @@ benchmark follow-up remains unscored; plan 04 awaits the owner's decision.
 ## Session log
 Archived session history: [open archive](_attic/STATE-session-archive.md)
 
-- 2026-12-10 · Codex · no fragment · prepared v0.7.1 with the merged organisation secret-scan fix and aligned version stamps · next: verify release CI, publish the tag and release, then record the result.
+- 2026-12-10 · Codex · no fragment · published v0.7.1 from `cae8b95` after 168 local checks, ShellCheck, docs guard, Gitleaks and a v0.7.0 upgrade smoke test. Verified the tag, release and tagged installer and workflow · next: existing adopters can update their workflow. Benchmark remains unscored.
 
 - 2026-11-03 · GPT-6 / Codex · 21 · merged PR #24 as e74f107, published v0.7.0 after all five checks passed, and verified release files plus the live website · next: benchmark remains unscored; adopter upgrades are outside this release.
 
