@@ -3,7 +3,7 @@ id: state
 title: STATE — where the work stands
 status: active
 owner: hematenergi
-last-verified: 2026-12-09
+last-verified: 2026-12-10
 ---
 
 # STATE
@@ -19,13 +19,9 @@ It adds opt-in local installation, independent context history and host-change
 handoff checks while preserving the shared install and canonical guard.
 Fragment 21 is complete. The benchmark is still unscored; internal strategy and
 benchmark working documents remain local and excluded from the public repo.
+The v0.7.1 patch is prepared from [PR #25](https://github.com/hematenergi/fragment/pull/25).
 
 ## Active fragment
-
-2026-12-09 · Claude · unreleased fix: the shipped `secrets` job needed a licence
-key in organisation repositories, so it never scanned there. It now runs a pinned
-gitleaks program ([lesson](lessons/the-secret-scanner-never-ran.md)). Next: PR
-review and CI, then decide on a patch release.
 
 **No fragment is active. Fragment 21 is complete:** PR #24 merged as e74f107,
 v0.7.0 is published and Pages run 41603377364 succeeded. All five pre-merge CI
@@ -122,6 +118,8 @@ benchmark follow-up remains unscored; plan 04 awaits the owner's decision.
 
 ## Session log
 Archived session history: [open archive](_attic/STATE-session-archive.md)
+
+- 2026-12-10 · Codex · no fragment · prepared v0.7.1 with the merged organisation secret-scan fix and aligned version stamps · next: verify release CI, publish the tag and release, then record the result.
 
 - 2026-11-03 · GPT-6 / Codex · 21 · merged PR #24 as e74f107, published v0.7.0 after all five checks passed, and verified release files plus the live website · next: benchmark remains unscored; adopter upgrades are outside this release.
 

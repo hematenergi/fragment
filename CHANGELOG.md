@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.7.1 — 2026-12-10
+
 ### Fixed
 
 - The shipped `secrets` job failed on every push in repositories owned by an

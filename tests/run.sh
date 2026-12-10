@@ -391,19 +391,25 @@ printf '%s\n' "$out" | grep -q 'too old to carry a version' \
   || bad "  ... unversioned copy was not recognised"
 
 # Upgrade from a clean, recognised guard. Give a disposable copy of the
-# installer the next version number: the target remains a real 0.7.0 install,
-# so this proves the same checksum gate an actual later release will use.
+# installer a newer version while the target uses the checked-out template.
+current_version=$(bash "$ROOT/install.sh" --version)
+current_version=${current_version#fragment }
+next_version="${current_version%.*}.$((${current_version##*.} + 1))"
 upgrader="$TMP/upgrader"; mkdir -p "$upgrader"
 cp "$ROOT/install.sh" "$upgrader/install.sh"
 cp -R "$ROOT/template" "$upgrader/template"
-perl -pi -e 's/^FRAGMENT_VERSION="0\.7\.0"$/FRAGMENT_VERSION="0.8.0"/ or die "missing version stamp" if /^FRAGMENT_VERSION=/' \
+NEXT_VERSION="$next_version" perl -pi -e 's/^FRAGMENT_VERSION="[0-9.]+"$/FRAGMENT_VERSION="$ENV{NEXT_VERSION}"/ or die "missing version stamp" if /^FRAGMENT_VERSION=/' \
   "$upgrader/template/scripts/docs-check.sh"
 printf '\n# simulated next pruning-helper release\n' >> "$upgrader/template/scripts/state-prune.sh"
 # This simulation recognises the source guard as its preceding version. Real
 # release fingerprints in install.sh remain immutable; never update a released
 # checksum merely because the development worktree changes.
 read -r test_sum test_bytes _ < <(cksum "$ROOT/template/scripts/docs-check.sh")
-perl -pi -e 's/0\.7\.0:[0-9]+:[0-9]+/0.7.0:'"$test_sum:$test_bytes"'/ or die "missing release fingerprint" if /0\.7\.0:/' "$upgrader/install.sh"
+CURRENT_VERSION="$current_version" FINGERPRINT="$test_sum:$test_bytes" perl -pi -e '
+  BEGIN { $version = $ENV{CURRENT_VERSION} }
+  $replaced += s/\Q$version\E:[0-9]+:[0-9]+/$version:$ENV{FINGERPRINT}/;
+  END { die "expected one release fingerprint" unless $replaced == 1 }
+' "$upgrader/install.sh" || exit 1
 
 d="$TMP/upgrade-dry"; mkdir -p "$d"; git -C "$d" init -q .
 bash "$ROOT/install.sh" "$d" >/dev/null 2>&1
@@ -418,7 +424,7 @@ after=$(cksum "$d/scripts/docs-check.sh")
 out=$( bash "$upgrader/install.sh" --upgrade "$d" 2>&1 ); c=$?
 installed=$(sed -n 's/^FRAGMENT_VERSION="\(.*\)"$/\1/p' "$d/scripts/docs-check.sh" | head -1)
 [ "$c" -eq 0 ] && printf '%s\n' "$out" | grep -q 'upgraded scripts/docs-check.sh' \
-  && [ "$installed" = "0.8.0" ] \
+  && [ "$installed" = "$next_version" ] \
   && cmp -s "$d/scripts/docs-check.sh" "$upgrader/template/scripts/docs-check.sh" \
   && ok "--upgrade replaces an unmodified known guard" \
   || bad "--upgrade did not replace the known guard"
@@ -437,7 +443,7 @@ printf '\n# team-specific guard rule\n' >> "$d/scripts/docs-check.sh"
 before=$(cksum "$d/scripts/docs-check.sh")
 out=$( bash "$upgrader/install.sh" --upgrade "$d" 2>&1 ); c=$?
 after=$(cksum "$d/scripts/docs-check.sh")
-[ "$c" -eq 0 ] && printf '%s\n' "$out" | grep -q 'customised or unknown Fragment 0.7.0' \
+[ "$c" -eq 0 ] && printf '%s\n' "$out" | grep -Fq "customised or unknown Fragment $current_version" \
   && [ "$before" = "$after" ] \
   && ok "--upgrade never overwrites a customised guard" \
   || bad "--upgrade overwrote or failed to name a customised guard"
